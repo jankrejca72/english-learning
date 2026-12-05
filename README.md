@@ -15,4 +15,7 @@ Google Drive je hlavní úložiště schválené projektové dokumentace; tento 
 - Žádné osobní výukové údaje, tokeny ani tajné klíče v repozitáři.
 
 ## Stav
-Etapa 6: založení repozitáře. GitHub Desktop, spolupracovníci a způsob bezpečného nasazení zatím čekají na nastavení.
+Etapa 6: založení repozitáře. GitHub Desktop je naklonovaný. Pozvánky a bezpečné nasazení zatím čekají na nastavení.
+
+## Vývoj
+Viz [pravidla spolupráce](docs/DEVELOPMENT.md) a [pravidla AI](AGENTS.md).
