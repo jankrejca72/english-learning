@@ -12,3 +12,5 @@ Nejdříve čti README.md a schválenou dokumentaci na Google Drive (odkaz v REA
 - Vytvářej malé tematické větve, testuj, otevři pull request a vyžádej kontrolu kolegy. Nepřepisuj cizí změny ani historii main.
 - Při změně architektury zaznamenej rozhodnutí; nesynchronizuj dokumentaci automaticky bez dohody.
 - Ověř mobilní Safari, desktop a chování při chybách. Neoznačuj neověřené funkce za hotové.
+
+Dodržuj také docs/DEVELOPMENT.md, šablonu PR a test `python3 tests/check_structure.py`. Neobcházej neúspěšné kontroly.
