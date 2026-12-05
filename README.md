@@ -1,0 +1,18 @@
+# English Learning
+
+Osobní výuka angličtiny, společný vývoj a soukromá data jednotlivých uživatelů.
+
+## Projektová dokumentace
+- [Google Drive – English Learning](https://drive.google.com/drive/folders/1U7S1yu3Miq6DtxCEdjzAh88MZVTDLxX_)
+
+Google Drive je hlavní úložiště schválené projektové dokumentace; tento repozitář je určen pro zdrojový kód a verzování. Chat „Tvorba výukové aplikace“ slouží pro konzultace.
+
+## Dohodnutý směr
+- Modulární HTML, CSS a JavaScript; bez vlastního serveru pro základní verzi.
+- Hybridní výuka, společný obsah A1–A2 a vlastní témata.
+- Google OAuth, soukromé Google Sheets každého uživatele.
+- Přístup pouze na pozvání; zabezpečení nasazení bude samostatně ověřeno.
+- Žádné osobní výukové údaje, tokeny ani tajné klíče v repozitáři.
+
+## Stav
+Etapa 6: založení repozitáře. GitHub Desktop, spolupracovníci a způsob bezpečného nasazení zatím čekají na nastavení.
