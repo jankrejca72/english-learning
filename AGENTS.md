@@ -4,7 +4,7 @@ Nejdříve čti README.md a schválenou dokumentaci na Google Drive (odkaz v REA
 - Používej čisté HTML/CSS a JavaScript ES modules, relativní cesty, bez frameworku a build procesu.
 - Odděluj core, services a modules. Moduly nesmějí pracovat přímo s OAuth tokeny.
 - Společná data: verzovaný JSON se stabilními ID; osobní data: vlastní Google Sheets každého uživatele.
-- Přístup pouze na pozvání musí být skutečně vynucen mimo klientský JavaScript; veřejná stránka ani skrytý odkaz nejsou zabezpečení.
+- Schválený nekomerční pilot: veřejný GitHub Pages a veřejná historie; Google OAuth External/Testing omezuje autorizaci drive.file na pozvané účty, nikoliv stažení webu. Klientský seznam není bezpečnostní hranice. Soukromé údaje chrání oprávnění Google. Pro trvalé vynucení pozvánek je potřeba serverová autorizace.
 - Žádná hesla, skutečné tokeny, API klíče ani osobní data v Gitu. Tokeny pouze v paměti; při odhlášení vyčistit stav. Budoucí AI klíče pouze na zabezpečené serverové straně.
 - Nepoužívej neověřené HTML z tabulek; používej textContent. Mikrofon jen na výslovnou akci uživatele.
 - Výukový obsah A1/A2: plánovaných 600 + 900 položek, kontext, 2–3 věty; neoznačuj prázdná data za hotovou výuku.
