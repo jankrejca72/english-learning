@@ -8,7 +8,7 @@
 
 Lokální spuštění: v kořeni projektu spusť `python3 -m http.server 8000` a otevři http://localhost:8000. Ukončení Ctrl+C.
 
-Repozitář je soukromý; publikování a pozvánky zatím nenastaveny. Pravidla jsou zatím dohoda, nikoli vynucená ochrana větve.
+Schválen přechod stávajícího repozitáře na Public se zachováním historie a odkazů. Stav viditelnosti a ochrany ověřit v Settings; pozvánky zatím nenastaveny. Pravidla jsou zatím dohoda, nikoli vynucená ochrana větve.
 
 ## Role a pravidla
 - Jan je správce repozitáře a schvaluje změny architektury, přístupů a vydání. Kolegové pracují v samostatných větvích; pozvání až později.
@@ -17,4 +17,4 @@ Repozitář je soukromý; publikování a pozvánky zatím nenastaveny. Pravidla
 - Dokud není druhý vývojář pozván, správce může schválit vlastní bootstrap po kontrole výsledků CI. Po pozvání vyžadujeme nezávislou kontrolu kolegy.
 - Preferujeme squash merge pro běžné PR; nikdy force push do main.
 - Doporučená ochrana main: vyžadovat PR, 1 schválení po pozvání, Static checks, aktuální větev, zakázat force push a mazání. Aktivaci a dostupnost podle tarifu ověřit v Settings; samotná dokumentace ochranu nevynucuje.
-- Nasazení produkce až po ověření přístupu pouze na pozvání; CI není deployment.
+- GitHub Pages publikuje veřejnou kostru; osobní funkce aktivovat až po ověření OAuth autorizace, izolace účtů a odmítnutí nepozvaného účtu. CI není deployment.
