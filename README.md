@@ -20,4 +20,4 @@ Etapa 6: založení repozitáře. GitHub Desktop je naklonovaný. Pozvánky a be
 ## Vývoj
 Viz [pravidla spolupráce](docs/DEVELOPMENT.md) a [pravidla AI](AGENTS.md).
 
-Publikace a Google OAuth: viz [PUBLISHING.md](docs/PUBLISHING.md).
+Publikace a Google OAuth: viz [DEVELOPMENT.md](docs/DEVELOPMENT.md).
