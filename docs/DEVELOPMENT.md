@@ -9,3 +9,12 @@
 Lokální spuštění: v kořeni projektu spusť `python3 -m http.server 8000` a otevři http://localhost:8000. Ukončení Ctrl+C.
 
 Repozitář je soukromý; publikování a pozvánky zatím nenastaveny. Pravidla jsou zatím dohoda, nikoli vynucená ochrana větve.
+
+## Role a pravidla
+- Jan je správce repozitáře a schvaluje změny architektury, přístupů a vydání. Kolegové pracují v samostatných větvích; pozvání až později.
+- Pro nové funkce a chyby nejprve vytvoř issue s akceptačními kritérii. Větve feature/..., fix/..., chore/...; jedna logická změna na PR.
+- Po push GitHub Actions spustí CI při pull requestu do main. Test lokálně: `python3 tests/check_structure.py` (Python 3 a Node.js).
+- Dokud není druhý vývojář pozván, správce může schválit vlastní bootstrap po kontrole výsledků CI. Po pozvání vyžadujeme nezávislou kontrolu kolegy.
+- Preferujeme squash merge pro běžné PR; nikdy force push do main.
+- Doporučená ochrana main: vyžadovat PR, 1 schválení po pozvání, Static checks, aktuální větev, zakázat force push a mazání. Aktivaci a dostupnost podle tarifu ověřit v Settings; samotná dokumentace ochranu nevynucuje.
+- Nasazení produkce až po ověření přístupu pouze na pozvání; CI není deployment.
