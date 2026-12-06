@@ -33,3 +33,26 @@ assert len(ids) == len(set(ids))
 for path in sorted((ROOT / "js").rglob("*.js")):
     subprocess.run(["node", "--input-type=module", "--check"], input=path.read_bytes(), check=True)
 print("Static structure, JSON and JS syntax: OK")
+
+# Validate shared vocabulary and topic references.
+topics = json.loads((ROOT / "data" / manifest["topicsFile"]).read_text(encoding="utf-8"))
+topic_ids = {topic["id"] for topic in topics}
+assert len(topic_ids) == len(topics)
+assert all(isinstance(topic["name"], str) and topic["name"].strip() for topic in topics)
+seen = set()
+for level in manifest["levels"]:
+    for file in level["files"]:
+        items = json.loads((ROOT / "data" / file).read_text(encoding="utf-8"))
+        assert isinstance(items, list)
+        for item in items:
+            assert item["id"].startswith("shared-" + level["id"] + "-")
+            assert item["id"] not in seen
+            seen.add(item["id"])
+            assert item["level"] == level["id"].upper()
+            for field in ("english", "czech", "definition", "pronunciation"):
+                assert isinstance(item[field], str) and item[field].strip()
+            assert item["topic_ids"] and set(item["topic_ids"]) <= topic_ids
+            assert 2 <= len(item["examples"]) <= 3
+            assert all(all(isinstance(example[k], str) and example[k].strip() for k in ("english", "czech")) for example in item["examples"])
+            assert item["collocations"] and all(isinstance(c, str) and c.strip() for c in item["collocations"])
+print("Lexicon schema and references: OK")
