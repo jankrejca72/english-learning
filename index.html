@@ -1,3 +1,33 @@
 <!doctype html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>English Learning</title><link rel="stylesheet" href="./assets/css/styles.css"></head>
-<body><main><h1>English Learning</h1><p>Vývojová kostra aplikace – výuka a přihlášení zatím nejsou aktivní.</p><p id="status" role="status">Načítání…</p></main><script type="module" src="./js/app.js"></script></body></html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Learning</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <main class="welcome">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">En</span>
+      <span>English Learning</span>
+    </header>
+    <section aria-labelledby="welcome-title">
+      <p class="eyebrow">YOUR PERSONAL ENGLISH JOURNEY</p>
+      <h1 id="welcome-title">Angličtina vlastním tempem.</h1>
+      <p class="intro">Rozšiřujte slovní zásobu, procvičujte gramatiku a učte se anglicky v každodenních situacích.</p>
+      <ul class="topics" aria-label="Plánované oblasti výuky">
+        <li>Slovní zásoba A1–A2</li><li>Fráze a gramatika</li><li>Poslech a mluvení</li>
+      </ul>
+    </section>
+    <section class="sign-in" aria-labelledby="sign-in-title">
+      <h2 id="sign-in-title">Váš osobní prostor</h2>
+      <p>Po zprovoznění přihlášení budou vaše osobní výuková data uložena ve vašem Google účtu.</p>
+      <button class="google-button" type="button" disabled aria-describedby="status">Přihlásit se přes Google</button>
+      <p id="status" role="status">Přihlášení zatím není dostupné. Čeká na konfiguraci Google Cloud.</p>
+    </section>
+    <footer>Vývojová verze · Výukové moduly jsou v přípravě.</footer>
+  </main>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
