@@ -1,16 +1,22 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.0.0",
+  "contentVersion": "0.1.0",
+  "sample": true,
+  "topicsFile": "topics.json",
   "levels": [
     {
       "id": "a1",
       "targetItems": 600,
-      "files": []
+      "files": [
+        "a1/vocabulary.json"
+      ]
     },
     {
       "id": "a2",
       "targetItems": 900,
-      "files": []
+      "files": [
+        "a2/vocabulary.json"
+      ]
     }
   ]
 }
