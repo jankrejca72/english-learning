@@ -1,1 +1,1 @@
-document.getElementById('status').textContent = 'Základní aplikace připravena k vývoji.';
+// Static welcome screen: authentication remains disabled until OAuth is configured.
