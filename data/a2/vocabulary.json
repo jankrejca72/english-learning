@@ -1,0 +1,80 @@
+[
+  {
+    "id": "shared-a2-appointment",
+    "level": "A2",
+    "english": "appointment",
+    "czech": "sjednaná schůzka; termín",
+    "definition": "Předem dohodnutý čas setkání.",
+    "pronunciation": "/əˈpɔɪntmənt/",
+    "topic_ids": [
+      "everyday",
+      "work"
+    ],
+    "examples": [
+      {
+        "english": "I have an appointment at ten.",
+        "czech": "Mám domluvenou schůzku v deset."
+      },
+      {
+        "english": "Can I change my appointment?",
+        "czech": "Mohu změnit svůj termín?"
+      }
+    ],
+    "collocations": [
+      "make an appointment",
+      "doctor's appointment"
+    ]
+  },
+  {
+    "id": "shared-a2-delay",
+    "level": "A2",
+    "english": "delay",
+    "czech": "zpoždění",
+    "definition": "Situace, kdy něco trvá déle, než bylo plánováno.",
+    "pronunciation": "/dɪˈleɪ/",
+    "topic_ids": [
+      "travel",
+      "work"
+    ],
+    "examples": [
+      {
+        "english": "There is a delay of ten minutes.",
+        "czech": "Došlo ke zpoždění o deset minut."
+      },
+      {
+        "english": "The delay caused a problem.",
+        "czech": "Zpoždění způsobilo problém."
+      }
+    ],
+    "collocations": [
+      "flight delay",
+      "without delay"
+    ]
+  },
+  {
+    "id": "shared-a2-improve",
+    "level": "A2",
+    "english": "improve",
+    "czech": "zlepšit; zlepšovat",
+    "definition": "Udělat něco lepším nebo se stát lepším.",
+    "pronunciation": "/ɪmˈpruːv/",
+    "topic_ids": [
+      "everyday",
+      "work"
+    ],
+    "examples": [
+      {
+        "english": "I want to improve my English.",
+        "czech": "Chci zlepšit svou angličtinu."
+      },
+      {
+        "english": "Practice helps you improve.",
+        "czech": "Procvičování vám pomáhá se zlepšovat."
+      }
+    ],
+    "collocations": [
+      "improve skills",
+      "improve quality"
+    ]
+  }
+]

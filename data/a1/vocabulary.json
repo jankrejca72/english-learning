@@ -1,0 +1,77 @@
+[
+  {
+    "id": "shared-a1-morning",
+    "level": "A1",
+    "english": "morning",
+    "czech": "ráno",
+    "definition": "Část dne před polednem.",
+    "pronunciation": "/ˈmɔːnɪŋ/",
+    "topic_ids": [
+      "everyday"
+    ],
+    "examples": [
+      {
+        "english": "I drink tea in the morning.",
+        "czech": "Ráno piji čaj."
+      },
+      {
+        "english": "Good morning!",
+        "czech": "Dobré ráno!"
+      }
+    ],
+    "collocations": [
+      "in the morning",
+      "every morning"
+    ]
+  },
+  {
+    "id": "shared-a1-station",
+    "level": "A1",
+    "english": "station",
+    "czech": "nádraží; stanice",
+    "definition": "Místo, kde zastavují vlaky nebo jiné dopravní prostředky.",
+    "pronunciation": "/ˈsteɪʃən/",
+    "topic_ids": [
+      "travel"
+    ],
+    "examples": [
+      {
+        "english": "Where is the station?",
+        "czech": "Kde je nádraží?"
+      },
+      {
+        "english": "I walk to the station.",
+        "czech": "Chodím pěšky na nádraží."
+      }
+    ],
+    "collocations": [
+      "train station",
+      "bus station"
+    ]
+  },
+  {
+    "id": "shared-a1-meeting",
+    "level": "A1",
+    "english": "meeting",
+    "czech": "schůzka",
+    "definition": "Setkání lidí za určitým účelem.",
+    "pronunciation": "/ˈmiːtɪŋ/",
+    "topic_ids": [
+      "work"
+    ],
+    "examples": [
+      {
+        "english": "We have a meeting today.",
+        "czech": "Dnes máme schůzku."
+      },
+      {
+        "english": "The meeting starts at nine.",
+        "czech": "Schůzka začíná v devět."
+      }
+    ],
+    "collocations": [
+      "have a meeting",
+      "team meeting"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "everyday",
+    "name": "Každodenní život"
+  },
+  {
+    "id": "travel",
+    "name": "Cestování"
+  },
+  {
+    "id": "work",
+    "name": "Práce"
+  }
+]
