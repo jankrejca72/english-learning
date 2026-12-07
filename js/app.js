@@ -9,6 +9,15 @@ const status = document.querySelector('#status');
 const account = document.querySelector('#account');
 let auth, storage, epoch = 0;
 const learning = document.querySelector('#learning');
+let requested = null, openModule = null, dispose = null;
+function closeModule(){if(dispose){dispose();dispose=null;}}
+for (const tile of document.querySelectorAll('[data-learning]')) {
+  tile.addEventListener('click', () => {
+    requested = tile.dataset.learning;
+    if (openModule) { openModule(requested); learning.scrollIntoView({block:'start'}); }
+    else { document.querySelector('.sign-in').scrollIntoView({block:'start'}); if (!login.hidden && !login.disabled) login.focus(); }
+  });
+}
 function showLearning(progress) {
   learning.hidden=false;
   learning.replaceChildren();
@@ -17,19 +26,24 @@ function showLearning(progress) {
   learning.append(h,nav,area);
   let view=0;
   const modules={
-    'Slovní zásoba':()=>import('./modules/vocabulary.js'),
-    'Tematické okruhy':()=>import('./modules/topics.js'),
-    'Testování':()=>import('./modules/exercises.js'),
-    'Opakování':()=>import('./modules/review.js')
+    vocabulary:['Slovní zásoba',()=>import('./modules/vocabulary.js')],
+    phrases:['Fráze',()=>import('./modules/phrases.js')],
+    grammar:['Gramatika',()=>import('./modules/grammar.js')],
+    listening:['Poslech',()=>import('./modules/listening.js')],
+    speaking:['Mluvení',()=>import('./modules/speaking.js')],
+    topics:['Tematické okruhy',()=>import('./modules/topics.js')],
+    exercises:['Testování',()=>import('./modules/exercises.js')],
+    review:['Opakování',()=>import('./modules/review.js')]
   };
-  for(const [label,load] of Object.entries(modules)){
+  const buttons = new Map();
+  for(const [id,[label,load]] of Object.entries(modules)){
     const b=document.createElement('button');b.type='button';b.textContent=label;
-    b.onclick=async()=>{const current=++view;const section=document.createElement('section');area.replaceChildren(section);try{const m=await load();if(current===view&&learning.contains(section))await m.mount(section,progress)}catch{section.textContent='Modul nelze načíst.'}};
-    nav.append(b);
+    b.onclick=async()=>{closeModule();const current=++view;const section=document.createElement('section');area.replaceChildren(section);try{const m=await load();if(current===view&&learning.contains(section)){if(typeof m.mount==='function'){const cleanup=await m.mount(section,progress);if(typeof cleanup==='function'){if(current===view&&learning.contains(section))dispose=cleanup;else cleanup();}}else section.textContent='Modul je zatím v přípravě.'}}catch{section.textContent='Modul nelze načíst.'}};
+    nav.append(b); buttons.set(id,b);
   }
   const b=document.createElement('button');b.type='button';b.textContent='Přehled pokroku';
-  b.onclick=async()=>{++view;const section=document.createElement('section');area.replaceChildren(section);try{const events=await progress.load();const tests=events.filter(e=>e.type==='test');section.textContent='Dokončené testy: '+tests.length+' · Hodnocení opakování: '+events.filter(e=>e.type==='review').length+(tests.length?' · Poslední test: '+tests.at(-1).score+'/'+tests.at(-1).total:'')}catch{section.textContent='Pokrok nelze načíst. Zkus znovu.'}};
-  nav.prepend(b);b.click();
+  b.onclick=async()=>{closeModule();++view;const section=document.createElement('section');area.replaceChildren(section);try{const events=await progress.load();const tests=events.filter(e=>e.type==='test');section.textContent='Dokončené testy: '+tests.length+' · Hodnocení opakování: '+events.filter(e=>e.type==='review').length+(tests.length?' · Poslední test: '+tests.at(-1).score+'/'+tests.at(-1).total:'')}catch{section.textContent='Pokrok nelze načíst. Zkus znovu.'}};
+  nav.prepend(b); openModule=id=>buttons.get(id)?.click(); if(requested){openModule(requested);learning.scrollIntoView({block:'start'});}else b.click();
 }
 const storageStatus = document.querySelector('#storage-status');
 const storageLink = document.querySelector('#storage-link');
@@ -62,7 +76,7 @@ function render(state) {
   } else if (!signedIn) {
     epoch++;
     storage = null;
-    learning.hidden=true; learning.replaceChildren();
+    closeModule();openModule=null; learning.hidden=true; learning.replaceChildren();
     storageStatus.textContent = '';
     storageLink.hidden = true;
     storageLink.removeAttribute('href');
