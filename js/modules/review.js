@@ -1,2 +1,10 @@
-// Rezervováno pro modul review. Implementace zatím není součástí této kostry.
-export {};
+import {loadLexicon} from '../services/content.js';
+const el=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;return n};
+const button=(text,fn)=>{const b=el('button',text);b.type='button';b.addEventListener('click',fn);return b};
+function select(label,options){const l=el('label',label+' '),s=el('select');for(const [v,t] of options){const o=el('option',t);o.value=v;s.append(o)}l.append(s);return [l,s]}
+const root=typeof document==='undefined'?null:document.querySelector('#module');
+async function boot(render){try{const data=await loadLexicon();root.replaceChildren(el('p',data.items.length+' položek · '+(data.sample?'Ukázková data':'Společný obsah')));render(data)}catch(e){root.replaceChildren(el('p','Načtení selhalo: '+e.message),button('Zkusit znovu',()=>boot(render)))}}
+export const DAY=86400000;
+export function nextReview(previous,correct,now){const streak=correct?(previous?.streak||0)+1:0;const days=correct?[1,3,7,14,30][Math.min(streak-1,4)]:0;return {streak,due:now+(correct?days*DAY:60000)}}
+export function dueItems(items,state,now){return items.filter(i=>!state[i.id]||state[i.id].due<=now)}
+if(root)boot(({items})=>{let state=Object.create(null),now=Date.now();const area=el('section'),status=el('p');status.setAttribute('role','status');root.append(el('p','Pouze zkušební pokrok v paměti, po obnovení stránky se smaže.'),status,area,button('Posunout testovací čas o den',()=>{now+=DAY;render()}),button('Resetovat ukázku',()=>{state=Object.create(null);now=Date.now();render()}));function render(){const due=dueItems(items,state,now);status.textContent='K opakování: '+due.length+' / '+items.length+' · '+new Date(now).toLocaleDateString('cs');area.replaceChildren();if(!due.length){area.append(el('p','Vše zopakováno. Zkus posunout testovací čas.'));return}const i=due[0];area.append(el('h2',i.english),button('Zobrazit překlad',()=>{area.replaceChildren(el('h2',i.english+' — '+i.czech),button('Umím',()=>rate(true)),button('Neumím',()=>rate(false)))}));function rate(ok){state[i.id]=nextReview(state[i.id],ok,now);render()}}render()});
