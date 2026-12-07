@@ -22,9 +22,12 @@
     </section>
     <section class="sign-in" aria-labelledby="sign-in-title">
       <h2 id="sign-in-title">Váš osobní prostor</h2>
-      <p>Po zprovoznění přihlášení budou vaše osobní výuková data uložena ve vašem Google účtu.</p>
-      <button class="google-button" type="button" disabled aria-describedby="status">Přihlásit se přes Google</button>
-      <p id="status" role="status">Přihlášení zatím není dostupné. Čeká na konfiguraci Google Cloud.</p>
+      <p>Testovací přihlášení pro pozvané účty. Osobní tabulky zatím nevytváříme.</p>
+      <button id="login" class="google-button" type="button" disabled aria-describedby="status">Přihlásit se přes Google</button>
+      <button id="logout" class="google-button" type="button" hidden>Odhlásit se</button>
+      <button id="disconnect" type="button" hidden>Odpojit oprávnění Google</button>
+      <p id="account"></p>
+      <p id="status" role="status">Načítám službu Google…</p>
     </section>
     <footer>Vývojová verze · Výukové moduly jsou v přípravě.</footer>
   </main>

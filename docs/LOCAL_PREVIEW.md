@@ -7,7 +7,7 @@ Z kořene repozitáře spusť:
 
 ```bash
 mkdir -p "$HOME/english-learning-tools"
-git show origin/chore/local-branch-preview:tools/preview.py > "$HOME/english-learning-tools/preview.py"
+cp tools/preview.py "$HOME/english-learning-tools/preview.py"
 ```
 
 Skript je mimo pracovní strom, takže se neztratí při přepnutí větve. Tento příkaz zopakuj při aktualizaci skriptu po Fetch origin.
@@ -18,7 +18,7 @@ Skript je mimo pracovní strom, takže se neztratí při přepnutí větve. Tent
    ```bash
    python3 "$HOME/english-learning-tools/preview.py"
    ```
-3. Skript ukáže aktivní větev, spustí kontroly, při úspěchu otevře lokální adresu v prohlížeči. Server je jen na 127.0.0.1, port se přidělí automaticky.
+3. Skript ukáže aktivní větev, spustí kontroly, při úspěchu otevře lokální adresu v prohlížeči. Server je jen na 127.0.0.1, port je pevný 8000; otevře se localhost:8000.
 4. Po testu stiskni Ctrl+C v terminálu, teprve potom přepni větev.
 5. Pokud máš terminál jinde, přidej parametr --repo "/cesta/k/english-learning".
 
@@ -29,6 +29,6 @@ Skript je mimo pracovní strom, takže se neztratí při přepnutí větve. Tent
 | feature/lexicon-data | Lokální testovací náhled: šest položek, A1/A2, téma, příklady |
 | main / další větve | Výchozí index.html |
 
-Lexikonový náhled je součást spouštěče, není produkční výukový modul. Google Cloud není potřeba. Skript neprovádí commit, push, přepnutí ani sloučení. Při necommitovaných změnách upozorní, zobrazí však místní pracovní stav. Pokud testy neprojdou, server nespustí.
+Lexikonový náhled je součást spouštěče, není produkční výukový modul. Pro OAuth test je nutný povolený origin http://localhost:8000 a pozvaný Google účet. Skript neprovádí commit, push, přepnutí ani sloučení. Při necommitovaných změnách upozorní, zobrazí však místní pracovní stav. Pokud testy neprojdou, server nespustí.
 
 Náhled je lokální. Pro iPhone je potřeba samostatný bezpečný způsob testování; tento server z jiného zařízení není dostupný.

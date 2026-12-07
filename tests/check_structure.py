@@ -56,3 +56,5 @@ for level in manifest["levels"]:
             assert all(all(isinstance(example[k], str) and example[k].strip() for k in ("english", "czech")) for example in item["examples"])
             assert item["collocations"] and all(isinstance(c, str) and c.strip() for c in item["collocations"])
 print("Lexicon schema and references: OK")
+
+subprocess.run(["node", str(ROOT / "tests/auth.test.mjs")], check=True)
