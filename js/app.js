@@ -1,3 +1,4 @@
+import {createStorage} from './services/user-storage.js';
 import {createAuth} from './services/auth.js';
 
 const login = document.querySelector('#login');
@@ -5,9 +6,40 @@ const logout = document.querySelector('#logout');
 const disconnect = document.querySelector('#disconnect');
 const status = document.querySelector('#status');
 const account = document.querySelector('#account');
-let auth;
+let auth, storage, epoch = 0;
+const storageStatus = document.querySelector('#storage-status');
+const storageLink = document.querySelector('#storage-link');
+const retry = document.querySelector('#storage-retry');
+async function loadStorage() {
+  const current = ++epoch;
+  retry.hidden = true;
+  storageStatus.textContent = 'Připravuji osobní tabulku…';
+  try {
+    const result = await storage.ensure();
+    if (current !== epoch) return;
+    storageLink.href = result.url;
+    storageLink.hidden = false;
+    storageStatus.textContent = 'Osobní tabulka je připravena.';
+  } catch (error) {
+    if (current !== epoch) return;
+    storageStatus.textContent = error.message;
+    retry.hidden = false;
+  }
+}
+retry.addEventListener('click', loadStorage);
 function render(state) {
   const signedIn = state.status === 'signed-in';
+  if (signedIn && !storage) {
+    storage = createStorage(auth.sessionRequest());
+    loadStorage();
+  } else if (!signedIn) {
+    epoch++;
+    storage = null;
+    storageStatus.textContent = '';
+    storageLink.hidden = true;
+    storageLink.removeAttribute('href');
+    retry.hidden = true;
+  }
   login.hidden = signedIn;
   login.disabled = state.status === 'pending';
   logout.hidden = !signedIn && state.status !== 'pending';
@@ -16,7 +48,7 @@ function render(state) {
   status.textContent = state.message || ({
     'signed-out': 'Nejsi přihlášen. Vyber pozvaný Google účet.',
     pending: 'Čekám na souhlas Google…',
-    'signed-in': 'Google účet ověřen. Ukládání výuky bude doplněno v další etapě.',
+    'signed-in': 'Google účet ověřen.',
     expired: 'Platnost přihlášení vypršela. Přihlas se znovu.'
   })[state.status] || 'Přihlášení se nezdařilo.';
 }

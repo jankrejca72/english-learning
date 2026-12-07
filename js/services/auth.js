@@ -92,5 +92,32 @@ export function createAuth({oauth, fetcher = fetch, now = Date.now,
   function checkExpiry() {
     if (token && now() >= expiresAt) { clear(); publish('expired'); }
   }
-  return {signIn, signOut, disconnect, checkExpiry};
+  async function request(url, options = {}) {
+    checkExpiry();
+    if (state.status !== 'signed-in' || !token) throw new Error('Přihlášení není aktivní.');
+    const target = new URL(url);
+    if (!['https://www.googleapis.com','https://sheets.googleapis.com'].includes(target.origin) ||
+        !(/^\/drive\/v3\/files(?:\/|$)/.test(target.pathname) && target.hostname === 'www.googleapis.com' ||
+          /^\/v4\/spreadsheets(?:\/|$)/.test(target.pathname) && target.hostname === 'sheets.googleapis.com'))
+      throw new Error('Nepovolený API endpoint.');
+    const attempt = generation;
+    const result = await fetcher(target.href, {...options, redirect: 'error', cache: 'no-store',
+      headers: {...options.headers, Authorization: 'Bearer ' + token}});
+    if (attempt !== generation) throw new Error('Přihlášení bylo ukončeno.');
+    if (result.status === 401) { clear(); publish('expired'); throw new Error('Přihlášení vypršelo.'); }
+    if (!result.ok) throw new Error('Google API: HTTP ' + result.status);
+    const data = await result.json();
+    if (attempt !== generation) throw new Error('Přihlášení bylo ukončeno.');
+    checkExpiry();
+    if (attempt !== generation) throw new Error('Přihlášení vypršelo.');
+    return data;
+  }
+  function sessionRequest() {
+    const session = generation;
+    return (url, options) => {
+      if (session !== generation) return Promise.reject(new Error('Přihlášení bylo ukončeno.'));
+      return request(url, options);
+    };
+  }
+  return {signIn, signOut, disconnect, checkExpiry, sessionRequest};
 }
