@@ -77,8 +77,8 @@ def main():
                 self.wfile.write(body)
             else:
                 super().do_GET()
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(root))) as server:
-        url = f"http://127.0.0.1:{server.server_port}{path}"
+    with ThreadingHTTPServer(("127.0.0.1", 8000), partial(Handler, directory=str(root))) as server:
+        url = f"http://localhost:{server.server_port}{path}"
         print("Náhled:", url, "\nUkonči Ctrl+C před přepnutím větve.", flush=True)
         if not args.no_open:
             threading.Timer(0.2, lambda: webbrowser.open(url)).start()
