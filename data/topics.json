@@ -1,14 +1,1 @@
-[
-  {
-    "id": "everyday",
-    "name": "Každodenní život"
-  },
-  {
-    "id": "travel",
-    "name": "Cestování"
-  },
-  {
-    "id": "work",
-    "name": "Práce"
-  }
-]
+[{"id":"everyday","name":"Každodenní život"},{"id":"travel","name":"Cestování"},{"id":"work","name":"Práce"},{"id":"society","name":"Společnost"},{"id":"thinking","name":"Myšlení a komunikace"},{"id":"nature","name":"Příroda"},{"id":"health","name":"Zdraví"},{"id":"education","name":"Vzdělávání"},{"id":"emotion","name":"Pocity"},{"id":"science","name":"Věda"},{"id":"economy","name":"Peníze a obchod"},{"id":"arts","name":"Umění a kultura"},{"id":"technology","name":"Technologie"},{"id":"government","name":"Veřejné služby"},{"id":"city","name":"Město"},{"id":"environment","name":"Životní prostředí"},{"id":"history","name":"Historie"},{"id":"sport","name":"Sport"},{"id":"media","name":"Média"}]
