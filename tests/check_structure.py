@@ -59,3 +59,4 @@ print("Lexicon schema and references: OK")
 
 subprocess.run(["node", str(ROOT / "tests/auth.test.mjs")], check=True)
 subprocess.run(["node", str(ROOT / "tests/storage.test.mjs")], check=True)
+subprocess.run(["node", str(ROOT / "tests/progress.test.mjs")], check=True)
